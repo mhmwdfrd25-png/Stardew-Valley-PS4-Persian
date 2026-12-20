@@ -1,3 +1,4 @@
+
 name: Stardew Valley Persian - Check Files
 
 on:
@@ -11,7 +12,7 @@ jobs:
       - name: Download Persian ZIP
         run: |
           mkdir -p source
-          curl -L \
+          curl -fL \
             "https://github.com/mhmwdfrd25-png/Stardew-Valley-PS4-Persian/releases/download/1.0.0/Stardew_Persian.zip" \
             -o source/Stardew_Persian.zip
 
@@ -25,14 +26,15 @@ jobs:
           mkdir extracted
           unzip -q source/Stardew_Persian.zip -d extracted
           echo "Game structure:"
-          find extracted -maxdepth 3 -type f | head -100
+          find extracted -maxdepth 4 -type f | head -200
 
       - name: Save inspection results
         run: |
-          find extracted -maxdepth 4 -type f > file-list.txt
+          find extracted -maxdepth 5 -type f | sort > file-list.txt
 
       - name: Upload inspection
         uses: actions/upload-artifact@v4
         with:
           name: Stardew-File-Inspection
           path: file-list.txt
+          
