@@ -13,7 +13,7 @@ jobs:
         run: |
           mkdir -p source
           curl -fL \
-            "https://github.com/mhmwdfrd25-png/Stardew-Valley-PS4-Persian/releases/download/1.0.0/Stardew_Persian.zip" \
+            "https://github.com/mhmwdfrd25-png/Stardew-Valley-PS4-Persian/releases/download/1.0.0/CUSA06829%20stardew%20valley.zip" \
             -o source/Stardew_Persian.zip
 
       - name: Check ZIP
