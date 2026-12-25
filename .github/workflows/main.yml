@@ -9,32 +9,32 @@ jobs:
     runs-on: ubuntu-22.04
 
     steps:
-      - name: Download Persian ZIP
+      - name: Download Persian Game ZIP
         run: |
           mkdir -p source
           curl -fL \
-            "https://github.com/mhmwdfrd25-png/Stardew-Valley-PS4-Persian/releases/download/1.0.0/CUSA06829%20stardew%20valley.zip" \
-            -o source/Stardew_Persian.zip
+            "https://github.com/mhmwdfrd25-png/Stardew-Valley-PS4-Persian/releases/download/1.0.0/CUSA06829.stardew.valley.zip" \
+            -o source/CUSA06829.stardew.valley.zip
 
       - name: Check ZIP
         run: |
-          ls -lh source/Stardew_Persian.zip
-          unzip -t source/Stardew_Persian.zip
+          ls -lh source/CUSA06829.stardew.valley.zip
+          unzip -t source/CUSA06829.stardew.valley.zip
 
-      - name: Extract Files
+      - name: Extract Game Files
         run: |
           mkdir extracted
-          unzip -q source/Stardew_Persian.zip -d extracted
-          echo "Game structure:"
-          find extracted -maxdepth 4 -type f | head -200
+          unzip -q source/CUSA06829.stardew.valley.zip -d extracted
 
-      - name: Save inspection results
+      - name: Generate File List
         run: |
-          find extracted -maxdepth 5 -type f | sort > file-list.txt
+          find extracted -type f | sort > file-list.txt
+          echo "Total files:"
+          wc -l file-list.txt
 
-      - name: Upload inspection
+      - name: Upload Game Inspection
         uses: actions/upload-artifact@v4
         with:
-          name: Stardew-File-Inspection
+          name: Stardew-Valley-Persian-Files
           path: file-list.txt
           
